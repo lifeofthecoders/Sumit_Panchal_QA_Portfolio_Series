@@ -440,6 +440,8 @@ export type Certification = { issuer: string; name: string; link: string; date: 
 /** Credentials are deliberately ordered around the portfolio's Manual QA profile. */
 export const certifications: Certification[] = [
   // Manual QA, quality analyst practice, and applied testing credentials.
+  { issuer: 'Udemy • A2IT InternEdge', name: 'Manual Software Testing & QA | Live Projects, ISTQB Basic', date: 'August 9, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-style-software-testing-certificate.png') },
+  { issuer: 'Udemy • Pavan Kumar', name: 'Learn Manual Software Testing + Agile with Jira Tool', date: 'July 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-manual-testing-certificate.png') },
   { issuer: 'LearnTube.ai', name: 'Quality Analyst Assessment Certificate', date: 'October 23, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-quality-analyst-assessment-certificate.webp') },
   { issuer: 'LinkedIn Learning', name: 'Software Testing: Exploratory Testing', date: 'August 22, 2020', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-linkedin-learning-certificate-of-completion.webp') },
   { issuer: 'Deloitte • Forage', name: 'Quality Assurance Job Simulation', date: 'July 22, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-deloitte-quality-assurance-certificate.webp') },
@@ -453,6 +455,7 @@ export const certifications: Certification[] = [
   { issuer: 'LearnTube.ai', name: 'Frontend Debugging', date: 'October 23, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-frontend-debugging-certificate.webp') },
 
   // ISTQB / iSQI credentials, grouped after the applied testing certificates.
+  { issuer: 'ISTQB • Indian Testing Board', name: 'Testing With Generative AI Certificate', date: 'October 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-istqb-certificate-of-generative-ai-testing.webp') },
   { issuer: 'ISTQB • Indian Testing Board', name: 'ISTQB CTFL Certificate of Profession', date: 'September 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-istqb-ctfl-certificate-of-profession.webp') },
   { issuer: 'ISTQB • Indian Testing Board', name: 'Foundation Level Certificate in Software Testing', date: 'August 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-certificate-of-foundation-level-of-software-testing-profession.webp') },
   { issuer: 'ISTQB • Indian Testing Board', name: 'ISTQB Automation Test Engineer', date: 'October 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-certificate-of-profession-istqb-automation-test-engineer.webp') },
@@ -486,7 +489,7 @@ export const certifications: Certification[] = [
   { issuer: 'CampusCrew • Unstop', name: "QuizOff 2026: India's Biggest AI Quiz", date: 'July 19, 2026', category: 'ACHIEVEMENTS', link: asset('certificates/sumit-panchal-quizoff-2026-certificate-for-sumit-panchal.webp') },
 ];
 
-export const certificationIssuerLine = 'Google · Simplilearn SkillUp · BlazeMeter · LearnTube.ai · ISTQB / iSQI · ISTQB • Indian Testing Board · ISTQB • Sri Lanka Software Testing Board · LinkedIn Learning · Deloitte • Forage · Tata • Forage · Microsoft · Oracle University · Cisco Networking Academy • JS Institute · Cisco Networking Academy • Silver Oak University · C++ Institute • Cisco Networking Academy · CampusCrew • Unstop · HackerRank · Claude Academy';
+export const certificationIssuerLine = 'Google · Simplilearn SkillUp · BlazeMeter · LearnTube.ai · Udemy · ISTQB / iSQI · ISTQB • Indian Testing Board · ISTQB • Sri Lanka Software Testing Board · LinkedIn Learning · Deloitte • Forage · Tata • Forage · Microsoft · Oracle University · Cisco Networking Academy • JS Institute · Cisco Networking Academy • Silver Oak University · C++ Institute • Cisco Networking Academy · CampusCrew • Unstop · HackerRank · Claude Academy';
 
 export type Skill = { name: string; mono: string; note?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
