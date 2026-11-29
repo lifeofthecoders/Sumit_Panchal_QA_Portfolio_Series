@@ -76,7 +76,7 @@ export default function Achievements() {
           <div ref={rail} className="rail flex snap-x gap-3 overflow-x-auto px-[var(--gutter)] py-5 scroll-px-[var(--gutter)]">
             {certifications.map((c, i) => (
               <motion.a
-                key={c.name}
+                key={`${c.issuer}-${c.name}`}
                 href={c.link}
                 target="_blank"
                 rel="noreferrer"

@@ -445,20 +445,21 @@ export const certifications: Certification[] = [
   { issuer: 'Tata • Forage', name: 'Quality Assurance Job Simulation', date: 'July 17, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-tata-forage-certificate-of-completion.webp'), group: 'Quality Analyst' },
 
   // Manual Quality Assurance
-  { issuer: 'Udemy • Pavan Kumar', name: 'Learn Manual Software Testing + Agile with Jira Tool', date: 'July 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-manual-testing-certificate.png'), group: 'Manual Quality Assurance' },
+  { issuer: 'Udemy • Pavan Kumar', name: 'Learn Manual Software Testing + Agile with Jira Tool', date: 'July 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-manual-testing-certificate.webp'), group: 'Manual Quality Assurance' },
   { issuer: 'LinkedIn Learning', name: 'Software Testing: Tools', date: 'September 21, 2020', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-linkedin-learning-software-testing-tools-certificate.webp'), group: 'Manual Quality Assurance' },
   { issuer: 'LinkedIn Learning', name: 'Agile Testing', date: 'August 6, 2020', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-linkedin-learning-agile-testing-certificate.webp'), group: 'Manual Quality Assurance' },
   { issuer: 'LinkedIn Learning', name: 'Software Testing: Exploratory Testing', date: 'August 22, 2020', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-linkedin-learning-exploratory-testing-certificate.webp'), group: 'Manual Quality Assurance' },
-  { issuer: 'Udemy • A2IT InternEdge', name: 'Manual Software Testing & QA | Live Projects, ISTQB Basic', date: 'August 9, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-style-software-testing-certificate.png'), group: 'Manual Quality Assurance' },
+  { issuer: 'Udemy • A2IT InternEdge', name: 'Manual Software Testing & QA | Live Projects, ISTQB Basic', date: 'August 9, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-style-software-testing-certificate.webp'), group: 'Manual Quality Assurance' },
 
   // Software Automation
   { issuer: 'LearnTube.ai', name: 'Automation Testing Assessment Certificate', date: 'October 29, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-automation-testing-sumit-certificate.webp'), group: 'Software Automation' },
   { issuer: 'LearnTube.ai', name: 'Component Testing', date: 'October 23, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-component-testing-certificate.webp'), group: 'Software Automation' },
-  { issuer: 'BlazeMeter', name: 'Apache JMeter™ Pro', date: 'September 11, 2025', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-blazemeter-apache-jmeter-completion-certificate.png'), group: 'Software Automation' },
+  { issuer: 'BlazeMeter', name: 'Apache JMeter™ Pro', date: 'September 11, 2025', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-blazemeter-apache-jmeter-completion-certificate.webp'), group: 'Software Automation' },
+  { issuer: 'Udemy • Rahul Shetty', name: 'Selenium WebDriver with Python from Scratch + Frameworks', date: 'April 5, 2025', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-udemy-selenium-python-completion-certificate.webp'), group: 'Software Automation' },
   { issuer: 'LearnTube.ai', name: 'API Integration', date: 'October 23, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-api-integration-certificate-of-completion.webp'), group: 'Software Automation' },
 
   // ISTQB Certifications
-  { issuer: 'ISTQB • Indian Testing Board', name: 'Testing With Generative AI Certificate', date: 'October 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-istqb-certificate-of-generative-ai-testing.png'), group: 'ISTQB Certifications' },
+  { issuer: 'ISTQB • Indian Testing Board', name: 'Testing With Generative AI Certificate', date: 'October 21, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-istqb-certificate-of-generative-ai-testing.webp'), group: 'ISTQB Certifications' },
   { issuer: 'ISTQB • Indian Testing Board', name: 'ISTQB CTFL Certificate of Profession', date: 'September 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-istqb-ctfl-certificate-of-profession.webp'), group: 'ISTQB Certifications' },
   { issuer: 'ISTQB • Indian Testing Board', name: 'Foundation Level Certificate in Software Testing', date: 'August 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-certificate-of-foundation-level-of-software-testing-profession.webp'), group: 'ISTQB Certifications' },
   { issuer: 'ISTQB • Indian Testing Board', name: 'ISTQB Automation Test Engineer', date: 'October 1, 2026', category: 'QUALITY ASSURANCE', link: asset('certificates/sumit-panchal-certificate-of-profession-istqb-automation-test-engineer.webp'), group: 'ISTQB Certifications' },
@@ -468,8 +469,9 @@ export const certifications: Certification[] = [
 
   // Technical & Business Learning
   { issuer: 'LearnTube.ai', name: 'Frontend Debugging', date: 'October 23, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-frontend-debugging-certificate.webp'), group: 'Technical & Business Learning' },
-  { issuer: 'Google', name: 'Google AI Essentials Specialization', date: 'June 9, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-google-ai-essentials-certificate-layout.png'), group: 'Technical & Business Learning' },
+  { issuer: 'Google', name: 'Google AI Essentials Specialization', date: 'June 9, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-google-ai-essentials-certificate-layout.webp'), group: 'Technical & Business Learning' },
   { issuer: 'Microsoft', name: 'GitHub Foundations', date: 'October 21, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-microsoft-github-foundations-certificate.webp'), group: 'Technical & Business Learning' },
+  { issuer: 'Microsoft • Coursera', name: 'Advanced AI and Machine Learning Techniques and Capstone', date: 'June 25, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-microsoft-coursera-course-certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'HackerRank', name: 'Software Engineer Certification', date: 'November 15, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-software_engineer certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'Oracle University', name: 'Oracle Certified Foundations Associate – Java', date: 'May 8, 2025', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-oracle-certified-foundations-associate-certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'Oracle University', name: 'Oracle Data Platform 2025 Certified Foundations Associate', date: 'September 29, 2025', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-oracle-foundations-associate-oracle-dataplatform-certificate.webp'), group: 'Technical & Business Learning' },
@@ -484,14 +486,14 @@ export const certifications: Certification[] = [
   { issuer: 'Cisco Networking Academy • Silver Oak University', name: 'HTML Essentials', date: 'July 17, 2017', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-modern-html-essentials-certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'C++ Institute • Cisco Networking Academy', name: 'CLA: Programming Essentials in C', date: 'March 21, 2017', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-c-programming-achievement-certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'Claude Academy', name: 'AI Fluency: Framework and Foundations', date: 'November 16, 2026', category: 'TECHNICAL SKILLS', link: asset('certificates/sumit-panchal-ai-fluency-framework-foundations-course-completion-badge.webp'), group: 'Technical & Business Learning' },
-  { issuer: 'Simplilearn SkillUp', name: 'Business Analysis Basics', date: 'May 13, 2026', category: 'BUSINESS ANALYSIS', link: asset('certificates/sumit-panchal-business-analysis-basics-certificate.png'), group: 'Technical & Business Learning' },
+  { issuer: 'Simplilearn SkillUp', name: 'Business Analysis Basics', date: 'May 13, 2026', category: 'BUSINESS ANALYSIS', link: asset('certificates/sumit-panchal-business-analysis-basics-certificate.webp'), group: 'Technical & Business Learning' },
   { issuer: 'LearnTube.ai', name: 'Business Analyst Assessment Certificate', date: 'February 13, 2025', category: 'BUSINESS ANALYSIS', link: asset('certificates/sumit-panchal-business-analyst-assessment-certificate.webp'), group: 'Technical & Business Learning' },
 
   // Extracurricular Activities
   { issuer: 'CampusCrew • Unstop', name: "QuizOff 2026: India's Biggest AI Quiz", date: 'July 19, 2026', category: 'ACHIEVEMENTS', link: asset('certificates/sumit-panchal-quizoff-2026-certificate-for-sumit-panchal.webp'), group: 'Extracurricular Activities' },
 
 ];
-export const certificationIssuerLine = 'Google · Simplilearn SkillUp · BlazeMeter · LearnTube.ai · Udemy · ISTQB / iSQI · ISTQB • Indian Testing Board · ISTQB • Sri Lanka Software Testing Board · LinkedIn Learning · Deloitte • Forage · Tata • Forage · Microsoft · Oracle University · Cisco Networking Academy • JS Institute · Cisco Networking Academy • Silver Oak University · C++ Institute • Cisco Networking Academy · CampusCrew • Unstop · HackerRank · Claude Academy';
+export const certificationIssuerLine = 'Google · Simplilearn SkillUp · BlazeMeter · LearnTube.ai · Udemy · ISTQB / iSQI · ISTQB • Indian Testing Board · ISTQB • Sri Lanka Software Testing Board · LinkedIn Learning · Deloitte • Forage · Tata • Forage · Microsoft • Coursera · Oracle University · Cisco Networking Academy • JS Institute · Cisco Networking Academy • Silver Oak University · C++ Institute • Cisco Networking Academy · CampusCrew • Unstop · HackerRank · Claude Academy';
 
 export type Skill = { name: string; mono: string; note?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
