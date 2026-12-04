@@ -425,3 +425,93 @@ a:focus-visible {
     scroll-padding-inline: var(--gutter);
   }
 }
+
+
+/* Keep resume certificate accordion toggles perfectly circular in every state,
+   including keyboard focus. The focus ring follows the circular button shape. */
+.resume-cert-toggle,
+.resume-cert-toggle:focus,
+.resume-cert-toggle:focus-visible,
+.resume-cert-toggle:hover,
+.resume-cert-toggle:active {
+  border-radius: 9999px !important;
+}
+.resume-cert-toggle:focus,
+.resume-cert-toggle:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+.resume-cert-toggle:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-ink),
+    0 0 0 4px rgba(255, 61, 90, 0.82) !important;
+}
+
+
+/* Certificate gallery: keep keyboard focus aligned with each control's native shape. */
+.certificate-card {
+  border-radius: 1rem;
+  isolation: isolate;
+}
+.certificate-card:focus-within {
+  border-color: var(--color-crimson-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 61, 90, 0.28);
+}
+.certificate-card-trigger:focus-visible {
+  border-radius: inherit !important;
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px var(--color-crimson-2);
+}
+.certificate-image-open:focus-visible,
+.certificate-dialog-close:focus-visible {
+  border-radius: 9999px !important;
+  outline: 2px solid var(--color-crimson-2) !important;
+  outline-offset: 3px !important;
+}
+
+/* The details dialog is portalled to document.body, above page-level transforms.
+   Keep the background dark but not blurred so the opened certificate remains sharp. */
+.certificate-dialog-layer,
+.certificate-dialog-backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.certificate-dialog-backdrop:focus-visible {
+  outline: none !important;
+}
+
+
+/* Certificate detail overlay scrolls independently while the portfolio is locked. */
+.certificate-dialog-layer {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+}
+.certificate-dialog-layer [role="dialog"] {
+  overscroll-behavior: contain;
+}
+
+
+/* Keep the certificate details dialog fully inside the viewport and make the
+   dialog itself the active wheel/touch scroll container. */
+.certificate-dialog-panel {
+  min-height: 0;
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  touch-action: pan-y;
+  outline: none;
+}
+.certificate-dialog-panel:focus {
+  outline: none;
+}
+.certificate-dialog-layer {
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+}

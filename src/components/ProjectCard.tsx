@@ -24,6 +24,7 @@ export default function ProjectCard({
 
   return (
     <motion.article
+      id={`project-card-${project.id}`}
       className="w-[min(88vw,560px)] shrink-0 snap-start"
       initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}

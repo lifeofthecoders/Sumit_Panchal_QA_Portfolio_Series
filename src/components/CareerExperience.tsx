@@ -43,6 +43,7 @@ function CareerCard({ career, index, onOpen }: {
 }) {
   return (
     <motion.article
+      id={`career-card-${career.id}`}
       className="group w-[min(88vw,560px)] shrink-0 snap-start overflow-hidden border border-white/15 bg-[#111] transition-all duration-500 hover:-translate-y-1 hover:border-white/35"
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}

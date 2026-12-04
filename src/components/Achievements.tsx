@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { achievements, certifications, certificationIssuerLine } from '../data/portfolio';
+import { achievements, certifications, certificationIssuerLine, certificationRouteId, type Certification } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 import { RailButtons } from './Rail';
 
@@ -15,7 +15,11 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
   );
 }
 
-export default function Achievements() {
+type AchievementsProps = {
+  onOpenCertificate: (certificate: Certification) => void;
+};
+
+export default function Achievements({ onOpenCertificate }: AchievementsProps) {
   const rail = useRef<HTMLDivElement>(null);
 
   return (
@@ -62,46 +66,89 @@ export default function Achievements() {
         ))}
       </div>
 
-      {/* certifications rail */}
-      <div className="mt-16">
-        <div className="gutter mb-3 flex flex-col items-start gap-2">
+      {/* Certificate gallery */}
+      <div id="certified-credentials" className="mt-16 scroll-mt-6">
+        <div className="gutter mb-4 flex flex-col items-start gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
             Certified <span className="text-mist">· {certifications.length} credentials</span>
           </h3>
-          <p className="max-w-full text-[11px] leading-relaxed text-smoke">
-            {certificationIssuerLine}
-          </p>
+          <p className="max-w-full text-[11px] leading-relaxed text-smoke">{certificationIssuerLine}</p>
+          <p className="text-xs text-mist/80">Select a certificate to view its full details and image.</p>
         </div>
+
         <div className="group/rail relative">
-          <div ref={rail} className="rail flex snap-x gap-3 overflow-x-auto px-[var(--gutter)] py-5 scroll-px-[var(--gutter)]">
+          <div
+            ref={rail}
+            className="rail flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] py-5 pb-7 scroll-px-[var(--gutter)]"
+          >
             {certifications.map((c, i) => (
-              <motion.a
+              <motion.article
                 key={`${c.issuer}-${c.name}`}
-                href={c.link}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="link"
-                className="group relative flex w-[230px] shrink-0 snap-start flex-col justify-between rounded-xl bg-ink-2 p-4 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-white/30"
-                initial={{ opacity: 0, y: 20 }}
+                id={`certificate-card-${certificationRouteId(c)}`}
+                className="certificate-card group/certificate relative flex w-[min(82vw,320px)] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111116] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-crimson-2/65 sm:w-[320px]"
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: EASE }}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="mb-1 text-[8px] font-bold uppercase tracking-[0.16em] text-mist/70">{c.group}</p>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">{c.issuer}</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenCertificate(c)}
+                  aria-label={`View details for ${c.name}`}
+                  className="certificate-card-trigger block w-full rounded-[inherit] text-left focus-visible:outline-none"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e9e8e4]">
+                    <img
+                      src={c.link}
+                      alt={`${c.name} certificate thumbnail`}
+                      loading="lazy"
+                      className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover/certificate:scale-[1.025]"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/20 to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full border border-black/10 bg-white/90 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-[#202027]">
+                      Certificate preview
+                    </span>
                   </div>
-                  <span className="shrink-0 text-sm text-smoke transition group-hover:text-bone">↗</span>
-                </div>
-                <p className="mt-6 text-sm font-medium leading-snug text-bone">{c.name}</p>
-                <p className="mt-2 text-[10px] text-smoke">{c.date}</p>
-              </motion.a>
+                  <div className="flex flex-1 flex-col p-4">
+                    <span className="mb-2 inline-flex w-fit max-w-full items-center rounded-full border border-crimson-2/25 bg-crimson/10 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-crimson-2">
+                      {c.group}
+                    </span>
+                    <h4 className="line-clamp-2 min-h-[2.8rem] text-[14px] font-semibold leading-snug text-bone">
+                      {c.name}
+                    </h4>
+                    <p className="mt-2 truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-mist">
+                      {c.issuer}
+                    </p>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                      <div className="min-w-0">
+                        <p className="text-[8px] font-bold uppercase tracking-[0.15em] text-smoke">Issued</p>
+                        <p className="mt-1 truncate text-[11px] text-bone/75">{c.date}</p>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-white/[0.06] px-3 py-1.5 text-[9px] font-semibold text-bone/80">
+                        View details →
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[9px] uppercase tracking-[0.12em] text-smoke">{c.category}</p>
+                  </div>
+                </button>
+                <a
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open original ${c.name} certificate image in a new tab`}
+                  title="Open certificate image in a new tab"
+                  data-cursor="link"
+                  className="certificate-image-open absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/75 text-base text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-crimson-2 hover:bg-crimson focus-visible:outline-none"
+                >
+                  ↗
+                </a>
+              </motion.article>
             ))}
           </div>
           <RailButtons rail={rail} />
         </div>
       </div>
+
     </>
   );
 }

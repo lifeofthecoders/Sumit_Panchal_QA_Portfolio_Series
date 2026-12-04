@@ -16,7 +16,10 @@ import {
   viewerProfiles,
   projects,
   experience,
+  certifications,
+  certificationRouteId,
   type CareerExperienceItem,
+  type Certification,
   type ProfileId,
   type Project,
   type SectionId,
@@ -50,6 +53,7 @@ import { EASE } from './components/fx';
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const CareerModal = lazy(() => import('./components/CareerModal'));
+const CertificateDetails = lazy(() => import('./components/CertificateDetails'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 type Stage = 'opening' | 'profiles' | 'home';
@@ -80,11 +84,18 @@ function readProjectFromUrl(): Project | null {
 
 function readCareerFromUrl(): CareerExperienceItem | null {
   const params = new URLSearchParams(window.location.search);
-  if (params.has('project')) return null;
+  if (params.has('project') || params.has('certificate')) return null;
   const careerId = params.get('career');
 
   return careerId
     ? experience.find((item) => item.id === careerId) ?? null
+    : null;
+}
+
+function readCertificateFromUrl(): Certification | null {
+  const certificateId = new URLSearchParams(window.location.search).get('certificate');
+  return certificateId
+    ? certifications.find((item) => certificationRouteId(item) === certificateId) ?? null
     : null;
 }
 
@@ -102,7 +113,7 @@ function Series() {
   // Always show the signature opening on a fresh portfolio visit.
   // A direct project URL still opens its requested project immediately.
   const [stage, setStage] = useState<Stage>(
-    readProjectFromUrl() || readCareerFromUrl() ? 'home' : 'opening',
+    readProjectFromUrl() || readCareerFromUrl() || readCertificateFromUrl() ? 'home' : 'opening',
   );
 
   const [profileId, setProfileId] = useState<ProfileId>(
@@ -117,6 +128,9 @@ function Series() {
   const [career, setCareer] = useState<CareerExperienceItem | null>(
     () => readCareerFromUrl(),
   );
+  const [certificate, setCertificate] = useState<Certification | null>(
+    () => readCertificateFromUrl(),
+  );
 
   const [resumeOpen, setResumeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -126,6 +140,12 @@ function Series() {
   // Restore the originating section after a standalone detail page closes.
   const returnToProjectsRef = useRef(false);
   const returnToCareerRef = useRef(false);
+  const returnToCredentialsRef = useRef(false);
+  const returnProjectIdRef = useRef<string | null>(project?.id ?? null);
+  const returnCareerIdRef = useRef<string | null>(career?.id ?? null);
+  const returnCertificateIdRef = useRef<string | null>(
+    certificate ? certificationRouteId(certificate) : null,
+  );
 
   const order = viewerProfiles.find(
     (profile) => profile.id === profileId,
@@ -193,6 +213,7 @@ function Series() {
       const url = new URL(window.location.href);
 
       url.searchParams.delete('career');
+      url.searchParams.delete('certificate');
       url.searchParams.set('project', nextProject.id);
 
       window.history.pushState(
@@ -201,8 +222,10 @@ function Series() {
         url,
       );
 
+      returnProjectIdRef.current = nextProject.id;
       returnToProjectsRef.current = false;
       returnToCareerRef.current = false;
+      returnToCredentialsRef.current = false;
 
       scrollTo(0, {
         offset: 0,
@@ -210,6 +233,7 @@ function Series() {
       });
 
       setCareer(null);
+      setCertificate(null);
       setProject(nextProject);
     },
     [scrollTo],
@@ -221,15 +245,43 @@ function Series() {
     (nextCareer: CareerExperienceItem) => {
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
+      url.searchParams.delete('certificate');
       url.searchParams.set('career', nextCareer.id);
 
       window.history.pushState({ careerId: nextCareer.id }, '', url);
+      returnCareerIdRef.current = nextCareer.id;
       returnToProjectsRef.current = false;
       returnToCareerRef.current = false;
+      returnToCredentialsRef.current = false;
 
       scrollTo(0, { offset: 0, immediate: true });
       setProject(null);
+      setCertificate(null);
       setCareer(nextCareer);
+    },
+    [scrollTo],
+  );
+
+  // OPEN CERTIFICATE:
+  // Certificates use a dedicated page and a shareable query-string route.
+  const openCertificate = useCallback(
+    (nextCertificate: Certification) => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('project');
+      url.searchParams.delete('career');
+      const certificateId = certificationRouteId(nextCertificate);
+      url.searchParams.set('certificate', certificateId);
+
+      window.history.pushState({ certificateId }, '', url);
+      returnCertificateIdRef.current = certificateId;
+      returnToProjectsRef.current = false;
+      returnToCareerRef.current = false;
+      returnToCredentialsRef.current = false;
+
+      scrollTo(0, { offset: 0, immediate: true });
+      setProject(null);
+      setCareer(null);
+      setCertificate(nextCertificate);
     },
     [scrollTo],
   );
@@ -242,19 +294,23 @@ function Series() {
       const url = new URL(window.location.href);
 
       url.searchParams.delete('career');
+      url.searchParams.delete('certificate');
       url.searchParams.set('project', nextProject.id);
 
       window.history.pushState(
         {
           projectId: null,
           returnToProjects: true,
+          returnProjectId: nextProject.id,
         },
         '',
         url,
       );
 
+      returnProjectIdRef.current = nextProject.id;
       returnToProjectsRef.current = false;
       returnToCareerRef.current = false;
+      returnToCredentialsRef.current = false;
 
       scrollTo(0, {
         offset: 0,
@@ -262,6 +318,7 @@ function Series() {
       });
 
       setCareer(null);
+      setCertificate(null);
       setProject(nextProject);
     },
     [scrollTo],
@@ -274,11 +331,16 @@ function Series() {
     const url = new URL(window.location.href);
 
     url.searchParams.delete('project');
+    url.searchParams.delete('certificate');
+
+    const projectId = project?.id ?? returnProjectIdRef.current;
+    if (projectId) returnProjectIdRef.current = projectId;
 
     window.history.replaceState(
       {
         projectId: null,
         returnToProjects: true,
+        returnProjectId: projectId,
       },
       '',
       url,
@@ -287,81 +349,192 @@ function Series() {
     returnToProjectsRef.current = true;
 
     setProject(null);
-  }, []);
+  }, [project]);
 
   const closeCareer = useCallback(() => {
     const url = new URL(window.location.href);
     url.searchParams.delete('career');
 
+    const careerId = career?.id ?? returnCareerIdRef.current;
+    if (careerId) returnCareerIdRef.current = careerId;
+
     window.history.replaceState(
-      { careerId: null, returnToCareer: true },
+      {
+        careerId: null,
+        returnToCareer: true,
+        returnCareerId: careerId,
+      },
       '',
       url,
     );
 
     returnToCareerRef.current = true;
     setCareer(null);
-  }, []);
+  }, [career]);
 
-  // Return to the section that launched the standalone detail page.
+  const closeCertificate = useCallback(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('certificate');
+
+    const certificateId = certificate
+      ? certificationRouteId(certificate)
+      : returnCertificateIdRef.current;
+
+    if (certificateId) returnCertificateIdRef.current = certificateId;
+
+    window.history.replaceState(
+      {
+        certificateId: null,
+        returnToCredentials: true,
+        returnCertificateId: certificateId,
+      },
+      '',
+      url,
+    );
+
+    returnToCredentialsRef.current = true;
+    setCertificate(null);
+  }, [certificate]);
+
+  // Return to the exact card that launched a standalone project/career/certificate page.
+  // Native rails are centered with scrollLeft; desktop pinned tracks are restored through
+  // their existing vertical-to-horizontal scroll mapping without changing their animation.
   useLayoutEffect(() => {
-    if (stage !== 'home' || project !== null || career !== null) return;
+    if (stage !== 'home' || project !== null || career !== null || certificate !== null) return;
 
     const targetId = returnToCareerRef.current
       ? 'career'
       : returnToProjectsRef.current
         ? 'originals'
-        : null;
+        : returnToCredentialsRef.current
+          ? 'certified-credentials'
+          : null;
+    const returnProjectId = returnProjectIdRef.current;
+    const returnCareerId = returnCareerIdRef.current;
+    const returnCertificateId = returnCertificateIdRef.current;
 
     if (!targetId) return;
 
     returnToCareerRef.current = false;
     returnToProjectsRef.current = false;
+    returnToCredentialsRef.current = false;
+    returnProjectIdRef.current = null;
+    returnCareerIdRef.current = null;
+    returnCertificateIdRef.current = null;
 
     let firstFrame = 0;
     let secondFrame = 0;
+    let thirdFrame = 0;
     firstFrame = window.requestAnimationFrame(() => {
       secondFrame = window.requestAnimationFrame(() => {
         const target = document.getElementById(targetId);
         if (target) scrollTo(target, { offset: 0, immediate: true });
+
+        thirdFrame = window.requestAnimationFrame(() => {
+          const centerListingCard = (cardId: string) => {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+
+            const rail = card.closest<HTMLElement>('.rail');
+            if (rail) {
+              const cardRect = card.getBoundingClientRect();
+              const railRect = rail.getBoundingClientRect();
+              const centeredLeft =
+                rail.scrollLeft +
+                (cardRect.left - railRect.left) -
+                (rail.clientWidth - card.clientWidth) / 2;
+
+              rail.scrollTo({
+                left: Math.max(0, centeredLeft),
+                behavior: 'auto',
+              });
+              return;
+            }
+
+            // Desktop pinned tracks translate horizontally as the page scrolls.
+            // At the start of their section, the card's left offset is the exact
+            // vertical scroll distance needed to bring that card to viewport center.
+            const cardRect = card.getBoundingClientRect();
+            const desiredLeft = (window.innerWidth - cardRect.width) / 2;
+            const verticalDelta = cardRect.left - desiredLeft;
+
+            if (Math.abs(verticalDelta) > 1) {
+              scrollTo(window.scrollY + verticalDelta, { immediate: true });
+            }
+          };
+
+          if (targetId === 'originals' && returnProjectId) {
+            centerListingCard(`project-card-${returnProjectId}`);
+          } else if (targetId === 'career' && returnCareerId) {
+            centerListingCard(`career-card-${returnCareerId}`);
+          } else if (targetId === 'certified-credentials' && returnCertificateId) {
+            centerListingCard(`certificate-card-${returnCertificateId}`);
+          }
+        });
       });
     });
 
     return () => {
       window.cancelAnimationFrame(firstFrame);
       window.cancelAnimationFrame(secondFrame);
+      window.cancelAnimationFrame(thirdFrame);
     };
-  }, [stage, project, career, scrollTo]);
+  }, [stage, project, career, certificate, scrollTo]);
 
   // BROWSER BACK / FORWARD:
   useEffect(() => {
     const syncDetailRoute = () => {
       const nextProject = readProjectFromUrl();
-      const nextCareer = nextProject ? null : readCareerFromUrl();
+      const nextCertificate = nextProject ? null : readCertificateFromUrl();
+      const nextCareer = nextProject || nextCertificate ? null : readCareerFromUrl();
 
       if (nextProject) {
+        returnProjectIdRef.current = nextProject.id;
         returnToProjectsRef.current = false;
         returnToCareerRef.current = false;
+        returnToCredentialsRef.current = false;
         scrollTo(0, { offset: 0, immediate: true });
         setCareer(null);
+        setCertificate(null);
         setProject(nextProject);
       } else if (nextCareer) {
+        returnCareerIdRef.current = nextCareer.id;
         returnToProjectsRef.current = false;
         returnToCareerRef.current = false;
+        returnToCredentialsRef.current = false;
         scrollTo(0, { offset: 0, immediate: true });
         setProject(null);
+        setCertificate(null);
         setCareer(nextCareer);
-      } else {
-        if (career) returnToCareerRef.current = true;
-        else if (project) returnToProjectsRef.current = true;
+      } else if (nextCertificate) {
+        returnCertificateIdRef.current = certificationRouteId(nextCertificate);
+        returnToProjectsRef.current = false;
+        returnToCareerRef.current = false;
+        returnToCredentialsRef.current = false;
+        scrollTo(0, { offset: 0, immediate: true });
         setProject(null);
         setCareer(null);
+        setCertificate(nextCertificate);
+      } else {
+        if (certificate) {
+          returnToCredentialsRef.current = true;
+          returnCertificateIdRef.current = certificationRouteId(certificate);
+        } else if (career) {
+          returnToCareerRef.current = true;
+          returnCareerIdRef.current = career.id;
+        } else if (project) {
+          returnToProjectsRef.current = true;
+          returnProjectIdRef.current = project.id;
+        }
+        setProject(null);
+        setCareer(null);
+        setCertificate(null);
       }
     };
 
     window.addEventListener('popstate', syncDetailRoute);
     return () => window.removeEventListener('popstate', syncDetailRoute);
-  }, [scrollTo, career, project]);
+  }, [scrollTo, career, project, certificate]);
 
   const closeResume = useCallback(() => {
     setResumeOpen(false);
@@ -375,7 +548,7 @@ function Series() {
     originals: <Originals onOpen={openProject} />,
     picks: <TopPicks />,
     skills: <Skills />,
-    moments: <Achievements />,
+    moments: <Achievements onOpenCertificate={openCertificate} />,
     story: <ResumeSection onView={() => setResumeOpen(true)} />,
   };
 
@@ -405,7 +578,7 @@ function Series() {
       </AnimatePresence>
 
       {/* MAIN PORTFOLIO */}
-      {stage === 'home' && !project && !career && (
+      {stage === 'home' && !project && !career && !certificate && (
         <motion.div
           initial={{
             opacity: 0,
@@ -486,6 +659,16 @@ function Series() {
             onClose={closeCareer}
           />
         )}
+
+        <AnimatePresence mode="wait">
+          {certificate && (
+            <CertificateDetails
+              key={certificationRouteId(certificate)}
+              certificate={certificate}
+              onClose={closeCertificate}
+            />
+          )}
+        </AnimatePresence>
 
         <AnimatePresence>
           {resumeOpen && (

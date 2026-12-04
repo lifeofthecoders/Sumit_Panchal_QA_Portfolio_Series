@@ -442,7 +442,7 @@ export function ResumeSheet() {
                           [group.category]: !current[group.category],
                         }))
                       }
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-xs text-mist transition group-hover/cert:border-white/20 ${
+                      className={`resume-cert-toggle flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-xs text-mist transition group-hover/cert:border-white/20 ${
                         isExpanded
                           ? 'rotate-180 border-crimson-2/50 text-crimson-2'
                           : 'rotate-0'
